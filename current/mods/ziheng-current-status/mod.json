@@ -1,0 +1,5 @@
+{
+  "title": "神经信号 · 状态预览",
+  "place": "none",
+  "overlay": { "kind": "dialog", "width": 440, "height": 380 }
+}

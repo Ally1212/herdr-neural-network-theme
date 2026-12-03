@@ -1,0 +1,5 @@
+.DS_Store
+*.error
+__pycache__/
+/current/mods/*/gpui-kit.d.ts
+/current/mods/*/jsconfig.json

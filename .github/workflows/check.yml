@@ -1,0 +1,42 @@
+name: Check theme package
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: theme-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/check-package.py
+      - run: sh -n install.sh
+      - run: |
+          for source in current/mods/*/*.js; do
+            node --check "$source" || exit 1
+          done
+      - name: Verify installation and backups
+        run: |
+          export HERDR_APP_HOME="$RUNNER_TEMP/herdr theme"
+          mkdir -p "$HERDR_APP_HOME"
+          printf '%s\n' '{"sentinel":true}' > "$HERDR_APP_HOME/settings.json"
+          ./install.sh
+          cmp current/layouts/ziheng-current.json "$HERDR_APP_HOME/layouts/ziheng-current.json"
+          repeated=$(./install.sh)
+          printf '%s\n' "$repeated" | grep -F '0 files updated'
+          test ! -d "$HERDR_APP_HOME/backups"
+          printf '%s\n' '{"previous":true}' > "$HERDR_APP_HOME/layouts/ziheng-current.json"
+          ./install.sh
+          cmp current/layouts/ziheng-current.json "$HERDR_APP_HOME/layouts/ziheng-current.json"
+          grep -Fx '{"previous":true}' "$HERDR_APP_HOME"/backups/*/layouts/ziheng-current.json
+          grep -Fx '{"sentinel":true}' "$HERDR_APP_HOME/settings.json"

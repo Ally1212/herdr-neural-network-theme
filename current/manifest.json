@@ -1,0 +1,22 @@
+{
+  "layout": "ziheng-current",
+  "source_layout": "main-workspace-top",
+  "herdr_version": "0.1.18",
+  "modules": {
+    "workspace-chrome-quiet": "ziheng-current-chrome",
+    "workspace-switcher": "ziheng-current-workspaces",
+    "agents-scoped": "ziheng-current-tasks",
+    "tabs-neuron": "ziheng-current-tabs",
+    "pane-neuron": "ziheng-current-pane",
+    "toast-no-codex-finished": "ziheng-current-toast",
+    "neuron-status": "ziheng-current-status"
+  },
+  "excluded": [
+    "session data",
+    "personal settings",
+    "project icon assignments",
+    "chat extension",
+    "generated editor declarations",
+    "unused orb experiments"
+  ]
+}
